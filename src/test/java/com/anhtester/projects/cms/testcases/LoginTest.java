@@ -44,7 +44,14 @@ public class LoginTest extends BaseTest {
         getLoginPageCMS().loginSuccessWithCustomerAccount(excel.getCellData(4, "email"), excel.getCellData(4, "password"));
     }
 
-//    @Test(priority = 6)
+    @Test(priority = 6)
+    public void TC_LoginFailWithEmailExceedsMaxLength() {
+        // RFC 5321 defines 254 chars as the max valid email length; use 259 to exceed it
+        String oversizedEmail = "a".repeat(250) + "@test.com";
+        getLoginPageCMS().loginFailWithEmailExceedsMaxLength(oversizedEmail);
+    }
+
+//    @Test(priority = 7)
 //    public void TC_LoginSuccessAdminPage() {
 //        excel = new ExcelHelpers();
 //        excel.setExcelFile(FrameworkConstants.EXCEL_CMS_LOGIN, "Login");

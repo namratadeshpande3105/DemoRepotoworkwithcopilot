@@ -70,6 +70,16 @@ public class LoginPageCMS extends CommonPageCMS {
         verifyElementPresent(messageRequiredPassword, "No warning password input");
     }
 
+    public void loginFailWithEmailExceedsMaxLength(String email) {
+        openLoginPage();
+        sleep(2);
+        setText(inputEmail, email);
+        clickElement(buttonSubmitLogin);
+        waitForPageLoaded();
+        sleep(1);
+        verifyElementVisible(messageAccDoesNotExist, "Email exceeding max length should trigger a validation error.");
+    }
+
     public void loginFailWithIncorrectPassword(String email, String password) {
         openLoginPage();
         sleep(2);
